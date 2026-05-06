@@ -1,0 +1,124 @@
+.features {
+  padding: 120px 0;
+  background: linear-gradient(135deg, #0F0805 0%, var(--color-espresso) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.features::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 80%, rgba(200, 169, 126, 0.08) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(200, 169, 126, 0.06) 0%, transparent 50%);
+}
+
+.features__header {
+  text-align: center;
+  margin-bottom: 64px;
+  position: relative;
+  z-index: 1;
+}
+
+.features__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.features__card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(200, 169, 126, 0.15);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px;
+  text-align: center;
+  transition: var(--transition);
+  backdrop-filter: blur(10px);
+}
+
+.features__card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(200, 169, 126, 0.3);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+.features__card-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(200, 169, 126, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--color-caramel);
+  transition: var(--transition);
+}
+
+.features__card:hover .features__card-icon {
+  background: rgba(200, 169, 126, 0.25);
+  transform: scale(1.1);
+}
+
+.features__card-title {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--color-cream);
+  margin-bottom: 12px;
+}
+
+.features__card-desc {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: rgba(245, 230, 211, 0.6);
+}
+
+@media (max-width: 1024px) {
+  .features__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .features__card {
+    padding: 28px 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .features {
+    padding: 80px 0;
+  }
+
+  .features__grid {
+    grid-template-columns: 1fr;
+    max-width: 400px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .features {
+    padding: 60px 0;
+  }
+
+  .features__card {
+    padding: 24px 16px;
+  }
+
+  .features__card-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .features__card-title {
+    font-size: 1.05rem;
+  }
+
+  .features__card-desc {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,237 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 20px 0;
+  transition: var(--transition);
+  background: transparent;
+}
+
+.navbar--scrolled {
+  background: rgba(237, 227, 217, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 12px 0;
+  box-shadow: var(--shadow-md);
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-espresso);
+  transition: var(--transition);
+}
+
+.navbar:not(.navbar--scrolled) .navbar__logo {
+  color: var(--color-cream);
+}
+
+.navbar__logo:hover {
+  opacity: 0.8;
+}
+
+.navbar__logo-text {
+  letter-spacing: -0.5px;
+}
+
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.navbar__link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  transition: var(--transition);
+  position: relative;
+  padding: 4px 0;
+}
+
+.navbar:not(.navbar--scrolled) .navbar__link {
+  color: var(--color-cream);
+}
+
+.navbar--scrolled .navbar__link {
+  color: var(--color-text-medium);
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-caramel);
+  transition: width 0.3s ease;
+}
+
+.navbar__link:hover::after {
+  width: 100%;
+}
+
+.navbar__link:hover {
+  color: var(--color-caramel);
+}
+
+.navbar__mobile-toggle {
+  display: none;
+  background: transparent;
+  color: var(--color-espresso);
+  padding: 8px;
+}
+
+.navbar:not(.navbar--scrolled) .navbar__mobile-toggle {
+  color: var(--color-cream);
+}
+
+.navbar__links-cta {
+  display: none;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  letter-spacing: 0.5px;
+}
+
+.btn--primary {
+  background: var(--color-caramel);
+  color: var(--color-espresso);
+  padding: 12px 28px;
+  font-size: 0.9rem;
+}
+
+.btn--primary:hover {
+  background: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn--outline {
+  background: transparent;
+  border: 2px solid var(--color-caramel);
+  color: var(--color-caramel);
+  padding: 12px 28px;
+  font-size: 0.9rem;
+}
+
+.btn--outline:hover {
+  background: var(--color-caramel);
+  color: var(--color-espresso);
+  transform: translateY(-2px);
+}
+
+.btn--sm {
+  padding: 10px 20px;
+  font-size: 0.85rem;
+}
+
+.btn--lg {
+  padding: 16px 36px;
+  font-size: 1rem;
+}
+
+.navbar__overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .navbar__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 8, 5, 0.5);
+    z-index: 999;
+    backdrop-filter: blur(4px);
+  }
+}
+
+@media (max-width: 1024px) {
+  .navbar__links {
+    gap: 20px;
+  }
+
+  .navbar__link {
+    font-size: 0.8rem;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .navbar__mobile-toggle {
+    display: block;
+  }
+
+  .navbar__links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 280px;
+    height: 100vh;
+    background: var(--color-milk);
+    flex-direction: column;
+    padding: 80px 32px 32px;
+    gap: 24px;
+    transition: right 0.3s ease;
+    box-shadow: var(--shadow-xl);
+  }
+
+  .navbar__links--open {
+    right: 0;
+  }
+
+  .navbar__link {
+    color: var(--color-text-dark) !important;
+    font-size: 1.1rem;
+  }
+
+  .navbar__links-cta {
+    display: block;
+    margin-top: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar__logo {
+    font-size: 1.2rem;
+  }
+
+  .navbar__links {
+    width: 100%;
+    padding: 80px 24px 24px;
+  }
+
+  .btn--sm {
+    width: 100%;
+    padding: 12px 20px;
+  }
+}
+
+@media (min-width: 769px) {
+  .navbar__links-cta {
+    display: block;
+  }
+}
